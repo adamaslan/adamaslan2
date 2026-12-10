@@ -32,6 +32,7 @@
       .bio-portrait { margin: 0; }
       .bio-portrait img { display: block; width: 100%; height: auto; background: #eee; border: 7px solid #111; filter: grayscale(100%); }
       .sketch-archive { position: relative; display: flow-root; overflow: hidden; border-top: 6px solid #111; }
+      .sketch-archive > canvas { display: block; max-width: 100%; height: auto !important; position: static !important; }
       .sketch-archive h2 { margin-block: 1.4rem 0; font: 400 clamp(2rem, 5vw, 3.25rem)/1.1 Georgia, serif; }
       .webgl-container { display: flex; justify-content: center; align-items: center; width: 100%; height: 100vh; overflow: hidden; }
       canvas.webgl { max-width: 600px; width: 100%; height: auto; }
@@ -53,7 +54,7 @@
         </div>
       </nav>
     </header>
-    <main>
+    <div role="main">
       <section class="home-frame bio" aria-labelledby="bio-title">
         <div>
           <p class="bio-label">About / Brooklyn, NY</p>
@@ -70,7 +71,7 @@
           <img src="https://avatars.githubusercontent.com/u/20112717?v=4" alt="Portrait of Adam Timur Aslan" width="410" height="410" />
         </figure>
       </section>
-      <section id="sketches" class="sketch-archive" aria-labelledby="sketches-title">
+      <main id="sketches" class="sketch-archive" role="region" aria-labelledby="sketches-title">
         <h2 id="sketches-title" class="home-frame">Sketches</h2>
         <div class="container webgl-container">
           <canvas class="webgl"></canvas>
@@ -192,7 +193,7 @@
       tick();
     </script></div>
 
-      </section>
-    </main>
+      </main>
+    </div>
   </body>
 </html>
