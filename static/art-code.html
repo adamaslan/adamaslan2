@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Art Code - Adam Aslan</title>
+    <meta name="description" content="Art Code - the art and code of Adam Aslan. Generative sketches, 3D work, frontend experiments and film sound." />
+    <style>
+/* art-code.css - "Art Code" landing for adamaslan2.
+   NWF register: white ground, black ink only, square edges, no circles,
+   no glow, hierarchy carried by black borders of different thickness.
+   Turned up per Adam: heavier borders and more variety in font + size,
+   still refined. Reference layout: dacubes2 landing (hero + tile grid). */
+
+:root {
+  --ink: #000;
+  --paper: #fff;
+  --grey: #6b6b6b;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body.artcode {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+/* ---------- nav ---------- */
+.ac-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.5rem;
+  border-bottom: 8px solid var(--ink);
+}
+
+.ac-nav-logo {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.ac-nav-links {
+  display: flex;
+  gap: 1.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ac-nav-links a {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 2px;
+}
+
+.ac-nav-links a:hover {
+  border-bottom: 2px solid var(--ink);
+}
+
+/* ---------- hero ---------- */
+.ac-hero {
+  padding: 4rem 1.5rem 3rem;
+  border-bottom: 8px solid var(--ink);
+}
+
+.ac-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  color: var(--grey);
+  margin: 0 0 1.5rem;
+}
+
+.ac-title {
+  margin: 0;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.ac-title-art {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(4.5rem, 16vw, 13rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.ac-title-code {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: clamp(2.6rem, 9.5vw, 7.5rem);
+  letter-spacing: 0.14em;
+  margin-left: clamp(1rem, 8vw, 7rem);
+}
+
+.ac-sub {
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 2.2vw, 1.5rem);
+  color: var(--grey);
+  margin: 2rem 0 0;
+  max-width: 34em;
+}
+
+/* ---------- tile grid ---------- */
+.ac-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.ac-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  min-height: clamp(12rem, 26vw, 21rem);
+  padding: 2rem;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--paper);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.ac-tile:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.ac-tile:hover .ac-tile-desc,
+.ac-tile:hover .ac-tile-index {
+  color: var(--paper);
+}
+
+/* border weight = importance */
+.ac-tile-1 { border: 12px solid var(--ink); border-top: none; border-left: none; }
+.ac-tile-2 { border: 6px solid var(--ink); border-top: none; border-right: none; }
+.ac-tile-3 { border: 3px solid var(--ink); border-top: none; border-left: none; border-bottom: none; }
+.ac-tile-4 { border: 1px solid var(--ink); border-top: none; border-right: none; border-bottom: none; }
+
+.ac-tile-index {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  color: var(--grey);
+}
+
+.ac-tile-label {
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.ac-tile-1 .ac-tile-label { font-size: clamp(3rem, 8vw, 6.5rem); }
+.ac-tile-2 .ac-tile-label { font-size: clamp(2.4rem, 6.5vw, 5rem); }
+.ac-tile-3 .ac-tile-label { font-size: clamp(1.8rem, 5vw, 3.75rem); }
+.ac-tile-4 .ac-tile-label { font-size: clamp(1.4rem, 4vw, 2.75rem); }
+
+.ac-font-display { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
+.ac-font-mono { font-family: var(--font-mono); letter-spacing: 0.1em; }
+.ac-font-serif { font-family: var(--font-serif); }
+.ac-font-sans { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.01em; }
+
+.ac-tile-desc {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--grey);
+  max-width: 22em;
+}
+
+/* ---------- footer ---------- */
+.ac-footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--ink);
+  color: var(--paper);
+  border-top: 8px solid var(--ink);
+}
+
+.ac-footer-big {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  letter-spacing: 0.1em;
+}
+
+.ac-footer-small {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 720px) {
+  .ac-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ac-tile {
+    min-height: 10rem;
+  }
+
+  /* keep the weight hierarchy legible in one column */
+  .ac-tile-1 { border: 12px solid var(--ink); border-top: none; border-left: none; border-right: none; }
+  .ac-tile-2 { border: 6px solid var(--ink); border-top: none; border-left: none; border-right: none; }
+  .ac-tile-3 { border: 3px solid var(--ink); border-top: none; border-left: none; border-right: none; border-bottom: none; }
+  .ac-tile-4 { border: 1px solid var(--ink); border-top: none; border-left: none; border-right: none; border-bottom: none; }
+
+  .ac-nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .ac-nav-links {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+}
+
+.ac-tile:focus-visible { outline: 3px dashed currentColor; outline-offset: -8px; }
+@media (prefers-reduced-motion: reduce) { .ac-tile { transition: none; } }
+.ac-hero { position: relative; isolation: isolate; overflow: hidden; }
+.ac-hero-art { position: absolute; width: 42%; max-width: 27rem; top: 50%; right: 6%; transform: translateY(-50%); z-index: -1; }
+@media (max-width: 720px) { .ac-hero { padding-top: 2.5rem; padding-bottom: 2rem; } .ac-hero-art { width: 33%; right: 3%; } }
+    </style>
+  </head>
+  <body class="artcode">
+    <nav class="ac-nav">
+      <a class="ac-nav-logo" href="./">Adam Aslan</a>
+      <ul class="ac-nav-links">
+        <li><a href="./">Home</a></li>
+        <li><a href="https://code.adamaslan.com" target="_blank" rel="noopener noreferrer">Code</a></li>
+        <li><a href="https://art.adamaslan.com" target="_blank" rel="noopener noreferrer">Art</a></li>
+        <li><a href="https://nycsoundguy.com" target="_blank" rel="noopener noreferrer">Film Sound</a></li>
+      </ul>
+    </nav>
+
+    <header class="ac-hero">
+      <svg class="ac-hero-art" viewBox="0 0 240 224" fill="none" stroke="currentColor" aria-hidden="true">
+        <path d="M36 69 126 23l78 47v94l-90 45-78-47zM36 69l78 46 90-45M114 115v94" stroke-width="3" />
+        <path d="m36 162 90-47 78 49M126 23v92M36 69l168 95M204 70l-168 92M114 115l12-92" stroke-width="1" />
+      </svg>
+      <p class="ac-kicker">The studio and the terminal</p>
+      <h1 class="ac-title">
+        <span class="ac-title-art">Art</span>
+        <span class="ac-title-code">Code</span>
+      </h1>
+      <p class="ac-sub">A directory of artwork, creative code, and sketches by Adam Aslan.</p>
+    </header>
+
+    <main class="ac-grid">
+      <a class="ac-tile ac-tile-1" href="https://art.adamaslan.com" target="_blank" rel="noopener noreferrer">
+        <span class="ac-tile-index">01</span>
+        <span class="ac-tile-label ac-font-display">Art</span>
+        <span class="ac-tile-desc">Paintings and other visual work</span>
+      </a>
+
+      <a class="ac-tile ac-tile-2" href="https://code.adamaslan.com" target="_blank" rel="noopener noreferrer">
+        <span class="ac-tile-index">02</span>
+        <span class="ac-tile-label ac-font-mono">Code</span>
+        <span class="ac-tile-desc">Frontend, Three.js and AI projects</span>
+      </a>
+
+      <a class="ac-tile ac-tile-3" href="./index.html">
+        <span class="ac-tile-index">03</span>
+        <span class="ac-tile-label ac-font-serif">Sketches</span>
+        <span class="ac-tile-desc">Generative p5 and Three.js studies, on the home page</span>
+      </a>
+
+      <a class="ac-tile ac-tile-4" href="https://nycsoundguy.com" target="_blank" rel="noopener noreferrer">
+        <span class="ac-tile-index">04</span>
+        <span class="ac-tile-label ac-font-sans">Film Sound</span>
+        <span class="ac-tile-desc">Location sound and post, NYC</span>
+      </a>
+    </main>
+
+    <footer class="ac-footer">
+      <span class="ac-footer-big">A/A</span>
+      <span class="ac-footer-small">Adam Timur Aslan - art x code - NYC</span>
+    </footer>
+  </body>
+</html>
