@@ -3,42 +3,78 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Adam Aslan</title>
+    <title>Adam Timur Aslan</title>
+    <meta name="description" content="Adam Timur Aslan is a Brooklyn-based artist and full-stack developer working across visual art, creative coding, and AI." />
     <link rel="stylesheet" href="./style.css" />
     <style>
-      /* Center the canvas and set a max width */
-      .webgl-container {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 100%;
-        height: 100vh;
-        overflow: hidden;
+      :root { color-scheme: light; }
+      html { box-sizing: border-box; }
+      *, *::before, *::after { box-sizing: inherit; }
+      body { margin: 0; background: #fff; color: #111; font: 1rem/1.55 system-ui, sans-serif; }
+      .home-frame { width: min(100% - 2.5rem, 75rem); margin-inline: auto; }
+      .home-banner { border-bottom: 6px solid #111; }
+      .home-nav { min-height: 4.5rem; display: flex; align-items: center; justify-content: space-between; gap: .5rem 1.25rem; flex-wrap: wrap; padding-block: .65rem; }
+      .home-nav a, .bio-links a { color: inherit; text-underline-offset: .22em; }
+      .home-nav a:focus-visible, .bio-links a:focus-visible { outline: 2px solid #111; outline-offset: 4px; }
+      .home-mark, .home-nav-links, .bio-label { font: 650 .8rem/1.35 ui-monospace, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; }
+      .home-mark { text-decoration: none; }
+      .home-nav-links { display: flex; align-items: center; gap: .5rem 1.25rem; flex-wrap: wrap; }
+      .home-nav-links > a { padding-block: .45rem; }
+      .home-nav-links .art-code-link { background: #111; border: 2px solid #111; color: #fff; padding: .5rem .7rem; text-decoration: none; }
+      .home-nav-links .art-code-link:hover { background: #fff; color: #111; }
+      .bio { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 6vw, 6rem); padding-block: clamp(3rem, 7vw, 6rem); }
+      .bio-label { margin: 0 0 1rem; }
+      .bio h1 { margin: 0; font: 400 clamp(3.2rem, 7.3vw, 7rem)/.91 Georgia, serif; letter-spacing: -.055em; }
+      .bio h1 span { display: block; }
+      .bio-lede { margin: 1.5rem 0 .7rem; font-size: clamp(1.1rem, 2.5vw, 1.48rem); font-weight: 650; line-height: 1.35; }
+      .bio-description { max-width: 38rem; margin: 0; color: #393939; }
+      .bio-links { display: flex; flex-wrap: wrap; gap: .45rem 1.1rem; margin: 1.5rem 0 0; font-weight: 650; }
+      .bio-portrait { margin: 0; }
+      .bio-portrait img { display: block; width: 100%; height: auto; background: #eee; border: 7px solid #111; filter: grayscale(100%); }
+      .sketch-archive { position: relative; display: flow-root; overflow: hidden; border-top: 6px solid #111; }
+      .sketch-archive h2 { margin-block: 1.4rem 0; font: 400 clamp(2rem, 5vw, 3.25rem)/1.1 Georgia, serif; }
+      .webgl-container { display: flex; justify-content: center; align-items: center; width: 100%; height: 100vh; overflow: hidden; }
+      canvas.webgl { max-width: 600px; width: 100%; height: auto; }
+      @media (max-width: 700px) {
+        .home-nav { min-height: 3.8rem; }
+        .home-nav-links { gap: .5rem .7rem; }
+        .bio { grid-template-columns: minmax(0, 1fr); padding-block: 2rem 2.6rem; }
+        .bio-portrait { max-width: 25rem; }
       }
-      canvas.webgl {
-        max-width: 600px; /* Set the maximum width of the canvas */
-        width: 100%; /* Allow canvas to shrink on smaller screens */
-        height: auto; /* Maintain aspect ratio */
-      }
-      .home-nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; padding: .8rem .5rem; border-bottom: 2px solid #111; }
-      .home-nav a { color: #111; font: 600 1rem/1.5 system-ui, sans-serif; }
-      .home-nav a:last-child { font-weight: 800; }
-      .home-nav a:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
     </style>
   </head>
   <body>
-    <nav aria-label="Main navigation" class="home-nav">
-      <a href="https://code.adamaslan.com" target="_blank" rel="noopener noreferrer">Code</a>
-      <a href="https://art.adamaslan.com" target="_blank" rel="noopener noreferrer">Art</a>
-      <a href="https://nycsoundguy.com" target="_blank" rel="noopener noreferrer">Film Sound</a>
-      <a href="./art-code.html">Art Code</a>
-    </nav>
-    <h1 class="funtext">Hiiiii</h1>
-    <div class="funtext2">Hello World, this is some vibes from the A man</div>
-    <div class="container webgl-container">
-      <canvas class="webgl"></canvas>
-    </div>
-    <h1 class="App">Adam Timur Aslan</h1>
+    <header class="home-banner">
+      <nav class="home-frame home-nav" aria-label="Main navigation">
+        <a class="home-mark" href="./" aria-current="page">Adam Aslan</a>
+        <div class="home-nav-links">
+          <a href="#sketches">Sketches</a>
+          <a class="art-code-link" href="./art-code.html">Art Code <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="home-frame bio" aria-labelledby="bio-title">
+        <div>
+          <p class="bio-label">About / Brooklyn, NY</p>
+          <h1 id="bio-title">Adam Timur <span>Aslan</span></h1>
+          <p class="bio-lede">Artist and full-stack developer.</p>
+          <p class="bio-description">I make visual art, build for the web, and experiment with 3D graphics and AI. I co-founded ZXY Gallery and International Art Magazine.</p>
+          <div class="bio-links" aria-label="Portfolio links">
+            <a href="https://art.adamaslan.com">Art portfolio</a>
+            <a href="https://code.adamaslan.com">Code portfolio</a>
+            <a href="https://nycsoundguy.com">Film sound</a>
+          </div>
+        </div>
+        <figure class="bio-portrait">
+          <img src="https://avatars.githubusercontent.com/u/20112717?v=4" alt="Portrait of Adam Timur Aslan" width="410" height="410" />
+        </figure>
+      </section>
+      <section id="sketches" class="sketch-archive" aria-labelledby="sketches-title">
+        <h2 id="sketches-title" class="home-frame">Sketches</h2>
+        <div class="container webgl-container">
+          <canvas class="webgl"></canvas>
+        </div>
     <div class="container sketch1-container">
       <script type="module" src="./sketch.js"></script>
       <script type="module" src="./sketcha.js"></script>
@@ -156,5 +192,7 @@
       tick();
     </script></div>
 
+      </section>
+    </main>
   </body>
 </html>
