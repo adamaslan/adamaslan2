@@ -20,20 +20,25 @@
         width: 100%; /* Allow canvas to shrink on smaller screens */
         height: auto; /* Maintain aspect ratio */
       }
+      .home-nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; padding: .8rem .5rem; border-bottom: 2px solid #111; }
+      .home-nav a { color: #111; font: 600 1rem/1.5 system-ui, sans-serif; }
+      .home-nav a:last-child { font-weight: 800; }
+      .home-nav a:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
     </style>
   </head>
   <body>
+    <nav aria-label="Main navigation" class="home-nav">
+      <a href="https://code.adamaslan.com" target="_blank" rel="noopener noreferrer">Code</a>
+      <a href="https://art.adamaslan.com" target="_blank" rel="noopener noreferrer">Art</a>
+      <a href="https://nycsoundguy.com" target="_blank" rel="noopener noreferrer">Film Sound</a>
+      <a href="./art-code.html">Art Code</a>
+    </nav>
     <h1 class="funtext">Hiiiii</h1>
     <div class="funtext2">Hello World, this is some vibes from the A man</div>
     <div class="container webgl-container">
       <canvas class="webgl"></canvas>
     </div>
     <h1 class="App">Adam Timur Aslan</h1>
-    <h2>
-      <a class="App1" href="https://code.adamaslan.com" target="_blank" rel="noopener noreferrer">Code</a>
-      <a class="App2" href="https://art.adamaslan.com" target="_blank" rel="noopener noreferrer">Art</a>
-      <a class="App3" href="https://nycsoundguy.com" target="_blank" rel="noopener noreferrer">FILM SOUND</a>
-    </h2>
     <div class="container sketch1-container">
       <script type="module" src="./sketch.js"></script>
       <script type="module" src="./sketcha.js"></script>
